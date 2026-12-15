@@ -1,17 +1,3 @@
-buildscript {
-    ext.kotlin_version = '1.6.10'
-    repositories {
-        google()
-        mavenCentral()
-    }
-
-    dependencies {
-        classpath 'com.android.tools.build:gradle:7.1.2'
-        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
-        classpath 'com.google.gms:google-services:4.3.13'
-    }
-}
-
 allprojects {
     repositories {
         google()
@@ -20,11 +6,52 @@ allprojects {
 }
 
 rootProject.buildDir = '../build'
+
 subprojects {
     project.buildDir = "${rootProject.buildDir}/${project.name}"
 }
+
 subprojects {
     project.evaluationDependsOn(':app')
+
+    plugins.withId("com.android.library") {
+
+        if (project.name == "firebase_core") {
+            project.android {
+                namespace "io.flutter.plugins.firebase.core"
+
+                buildFeatures {
+                    buildConfig true
+                }
+            }
+        }
+
+        if (project.name == "firebase_messaging") {
+            project.android {
+                namespace "io.flutter.plugins.firebase.messaging"
+
+                buildFeatures {
+                    buildConfig true
+                }
+            }
+        }
+
+        if (project.name == "flutter_local_notifications") {
+            project.android {
+                namespace "com.dexterous.flutterlocalnotifications"
+
+                buildFeatures {
+                    buildConfig true
+                }
+            }
+        }
+
+        if (project.name == "flutter_pdfview") {
+            project.android {
+                namespace "io.endigo.plugins.pdfviewflutter"
+            }
+        }
+    }
 }
 
 tasks.register("clean", Delete) {
